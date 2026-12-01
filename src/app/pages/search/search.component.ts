@@ -157,9 +157,10 @@ export class SearchComponent implements OnInit {
     this.cms.getCategories().subscribe(c => this.categories.set(c));
     this.cms.getAllTools().subscribe(t => {
       this.allTools = t;
-      // Read query param
-      this.route.queryParams.subscribe(p => {
-        if (p['q']) { this.query = p['q']; this.doSearch(); }
+      this.route.queryParams.subscribe(params => {
+        this.query = typeof params['q'] === 'string' ? params['q'].slice(0, 100) : '';
+        this.seo.setSearchMeta(this.query);
+        this.doSearch();
       });
     });
   }
@@ -168,6 +169,7 @@ export class SearchComponent implements OnInit {
   setFilter(f: string) { this.filter = f; this.applyFilters(this.allTools); }
 
   doSearch() {
+    this.seo.setSearchMeta(this.query);
     if (!this.query.trim()) { this.results.set([]); return; }
     this.cms.searchTools(this.query).subscribe(r => this.applyFilters(r));
   }
