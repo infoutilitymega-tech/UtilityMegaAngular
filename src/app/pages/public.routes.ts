@@ -4,7 +4,6 @@ export const PUBLIC_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () => import('./home/home.component').then((m) => m.HomeComponent),
-    title: 'UtilityMega — 100+ Free Online Tools',
     data: { preload: true },
   },
   {
@@ -36,7 +35,6 @@ export const PUBLIC_ROUTES: Routes = [
   {
     path: 'search',
     loadComponent: () => import('./search/search.component').then((m) => m.SearchComponent),
-    title: 'Search Tools — UtilityMega',
     data: { preload: true },
   },
 ];

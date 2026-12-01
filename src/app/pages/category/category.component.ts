@@ -1,7 +1,8 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { switchMap, tap } from 'rxjs/operators';
+import { combineLatest, switchMap } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CmsService } from '../../core/services/cms.service';
 import { SeoService } from '../../core/services/seo.service';
 import { ToolCardComponent } from '../../shared/components/tool-card/tool-card.component';
@@ -122,6 +123,7 @@ export class CategoryComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private cms = inject(CmsService);
   private seo = inject(SeoService);
+  private destroyRef = inject(DestroyRef);
 
   category = signal<Category | undefined>(undefined);
   tools = signal<Tool[]>([]);
@@ -132,22 +134,33 @@ export class CategoryComponent implements OnInit {
   ngOnInit(): void {
     this.route.paramMap.pipe(
       switchMap(params => {
-        const slug = params.get('category')!;
-        this.cms.getCategory(slug).subscribe(cat => {
-          if (cat) {
-            this.category.set(cat);
-            this.seo.setCategoryMeta(cat);
-            this.breadcrumbs.set([
-              { label: 'Home', url: '/' },
-              { label: cat.name, url: `/${cat.slug}` }
-            ]);
-          }
+        const slug = params.get('category') ?? '';
+        return combineLatest({
+          category: this.cms.getCategory(slug),
+          tools: this.cms.getToolsByCategory(slug),
         });
-        return this.cms.getToolsByCategory(slug);
-      })
-    ).subscribe(tools => {
+      }),
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(({ category, tools }) => {
+      this.category.set(category);
       this.tools.set(tools);
       this.filteredTools.set(tools);
+      this.activeFilter.set('all');
+
+      if (!category) {
+        this.breadcrumbs.set([]);
+        this.seo.setNotFoundMeta(
+          'Category Not Found | UtilityMega',
+          'The requested tool category could not be found.'
+        );
+        return;
+      }
+
+      this.seo.setCategoryMeta(category);
+      this.breadcrumbs.set([
+        { label: 'Home', url: '/' },
+        { label: category.name, url: `/${category.slug}` }
+      ]);
     });
   }
 

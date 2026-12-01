@@ -20,6 +20,7 @@ const staticRoutes = [
   '/privacy-policy',
   '/terms-of-use',
   '/sitemap',
+  '/search',
 ];
 
 const categoryRoutes = data.categories.map((c) => `/${c.slug}`);
