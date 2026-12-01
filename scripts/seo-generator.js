@@ -1,153 +1,109 @@
 #!/usr/bin/env node
 /**
- * UtilityMega - SEO Auto-Generator
- * Reads tools.json and auto-optimizes:
- *   - seoTitle (max 60 chars)
- *   - metaDescription (max 160 chars)
- *   - slug (kebab-case, SEO-friendly)
- *   - keywords (min 8 keywords)
+ * Validate and normalize metadata for all category and tool landing pages.
  * Run: node scripts/seo-generator.js
  */
-
-const fs = require('fs');
-const path = require('path');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const DATA_FILE = path.join(__dirname, '../src/assets/data/tools.json');
+const TITLE_LIMIT = 60;
+const DESCRIPTION_LIMIT = 160;
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
-function toSlug(str) {
-  return str
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-');
+function clean(value) {
+  return String(value ?? '').replace(/\s+/g, ' ').trim();
 }
 
-function truncate(str, max) {
-  if (str.length <= max) return str;
-  return str.slice(0, max - 1).trimEnd() + '…';
+function truncateAtWord(value, max) {
+  const text = clean(value);
+  if (text.length <= max) return text;
+  const candidate = text.slice(0, max + 1);
+  const boundary = candidate.lastIndexOf(' ');
+  return (boundary > Math.floor(max * 0.55) ? candidate.slice(0, boundary) : text.slice(0, max))
+    .trim()
+    .replace(/[,:;–—-]+$/, '');
 }
 
 function generateSeoTitle(tool) {
-  // Pattern: "{Tool Name} - {Action} Online Free"
-  const patterns = [
-    `${tool.name} - Free Online Tool`,
-    `Free ${tool.name} Online`,
-    `${tool.name} | Free & Fast Online Tool`,
-    `${tool.name} - No Login Required`,
-  ];
-  const base = `${tool.name} - Free Online ${tool.categoryName} Tool`;
-  return truncate(base, 60);
+  const prefix = 'Free ';
+  const suffix = ' | UtilityMega';
+  return prefix + truncateAtWord(tool.name, TITLE_LIMIT - prefix.length - suffix.length) + suffix;
 }
 
 function generateMetaDescription(tool) {
-  const base = `Use our free online ${tool.name.toLowerCase()} tool. ${tool.shortDescription} No signup, no login. Works instantly in your browser.`;
-  return truncate(base, 160);
+  const prefix = `Free ${clean(tool.name)} online. `;
+  const suffix = ' No signup required.';
+  const source = clean(tool.shortDescription) || 'Get fast results with this simple online utility.';
+  return prefix + truncateAtWord(source.replace(/[.!?]+$/, ''), DESCRIPTION_LIMIT - prefix.length - suffix.length) + suffix;
 }
 
 function generateKeywords(tool) {
-  const existing = tool.keywords || [];
-  const auto = [
-    tool.name.toLowerCase(),
-    `free ${tool.name.toLowerCase()}`,
-    `online ${tool.name.toLowerCase()}`,
-    `${tool.name.toLowerCase()} tool`,
-    `${tool.categoryName.toLowerCase()} tools`,
-    `free online ${tool.categoryName.toLowerCase()}`,
-    `${tool.name.toLowerCase()} no login`,
-    `best ${tool.name.toLowerCase()} online`,
-  ];
-  // Merge, deduplicate
-  const merged = [...new Set([...existing, ...auto])];
-  return merged.slice(0, 12);
+  const existing = Array.isArray(tool.keywords) ? tool.keywords : [];
+  const name = clean(tool.name).toLowerCase();
+  const category = clean(tool.categoryName).toLowerCase();
+  return [...new Set([
+    ...existing,
+    name,
+    `free ${name}`,
+    `online ${name}`,
+    `${name} tool`,
+    `${category} tools`,
+    `free online ${category}`,
+    `${name} no login`,
+  ])].slice(0, 12);
 }
 
-function validateAndFix(tool) {
+function normalize(item, type) {
   const issues = [];
-
-  // Slug
-  const expectedSlug = toSlug(tool.name);
-  if (tool.slug !== expectedSlug) {
-    issues.push(`  slug: "${tool.slug}" → "${expectedSlug}"`);
-    // Don't auto-change slugs as it breaks URLs, just warn
+  if (!clean(item.seoTitle) || item.seoTitle.length > TITLE_LIMIT) {
+    item.seoTitle = type === 'tool'
+      ? generateSeoTitle(item)
+      : truncateAtWord(`Free ${clean(item.name)} Tools | UtilityMega`, TITLE_LIMIT);
+    issues.push('title');
+  }
+  if (!clean(item.metaDescription) || item.metaDescription.length > DESCRIPTION_LIMIT) {
+    if (type === 'tool') {
+      item.metaDescription = generateMetaDescription(item);
+    } else {
+      const prefix = `Explore free online ${clean(item.name).toLowerCase()}. `;
+      const suffix = ' No signup required.';
+      item.metaDescription = prefix + truncateAtWord(
+        clean(item.shortDescription) || clean(item.description),
+        DESCRIPTION_LIMIT - prefix.length - suffix.length
+      ) + suffix;
+    }
+    issues.push('description');
+  }
+  if (type === 'tool' && (!Array.isArray(item.keywords) || item.keywords.length < 8)) {
+    item.keywords = generateKeywords(item);
+    issues.push('keywords');
   }
 
-  // SEO Title length
-  if (!tool.seoTitle || tool.seoTitle.length > 60) {
-    const fixed = generateSeoTitle(tool);
-    issues.push(`  seoTitle: too long (${tool.seoTitle?.length || 0} chars) → fixed to "${fixed}"`);
-    tool.seoTitle = fixed;
+  if (item.seoTitle.length > TITLE_LIMIT || item.metaDescription.length > DESCRIPTION_LIMIT) {
+    throw new Error(`Unable to normalize metadata for ${item.slug || item.name}`);
   }
-
-  // Meta description length
-  if (!tool.metaDescription || tool.metaDescription.length > 160) {
-    const fixed = generateMetaDescription(tool);
-    issues.push(`  metaDescription: too long (${tool.metaDescription?.length || 0} chars) → fixed`);
-    tool.metaDescription = fixed;
-  }
-
-  // Keywords count
-  if (!tool.keywords || tool.keywords.length < 8) {
-    tool.keywords = generateKeywords(tool);
-    issues.push(`  keywords: expanded to ${tool.keywords.length} keywords`);
-  }
-
-  return { tool, issues };
+  return issues;
 }
 
-// ─── Main ─────────────────────────────────────────────────────────────────────
+const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+let titleFixes = 0;
+let descriptionFixes = 0;
+let keywordFixes = 0;
 
-const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf-8'));
-let totalIssues = 0;
-
-console.log('\n🔍 UtilityMega SEO Analyzer & Auto-Fixer\n');
-console.log('═'.repeat(50));
-
-for (let i = 0; i < data.tools.length; i++) {
-  const { tool, issues } = validateAndFix(data.tools[i]);
-  data.tools[i] = tool;
-
-  if (issues.length > 0) {
-    console.log(`\n⚠️  Tool: "${tool.name}" [${tool.slug}]`);
-    issues.forEach(issue => console.log(issue));
-    totalIssues += issues.length;
+for (const category of data.categories || []) {
+  for (const issue of normalize(category, 'category')) {
+    if (issue === 'title') titleFixes++;
+    if (issue === 'description') descriptionFixes++;
   }
 }
-
-// Category SEO check
-for (const cat of data.categories) {
-  if (!cat.seoTitle || cat.seoTitle.length > 60) {
-    cat.seoTitle = truncate(`Free ${cat.name} Tools - Online & Free`, 60);
-    console.log(`\n⚠️  Category "${cat.name}" seoTitle fixed`);
-    totalIssues++;
-  }
-  if (!cat.metaDescription || cat.metaDescription.length > 160) {
-    cat.metaDescription = truncate(
-      `Free online ${cat.name.toLowerCase()} tools. No login required. ${cat.shortDescription}`,
-      160
-    );
-    totalIssues++;
+for (const tool of data.tools || []) {
+  for (const issue of normalize(tool, 'tool')) {
+    if (issue === 'title') titleFixes++;
+    if (issue === 'description') descriptionFixes++;
+    if (issue === 'keywords') keywordFixes++;
   }
 }
 
-// Write updated JSON
-fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), 'utf-8');
-
-console.log('\n' + '═'.repeat(50));
-console.log(`\n✅ SEO analysis complete!`);
-console.log(`   Tools analyzed: ${data.tools.length}`);
-console.log(`   Issues fixed: ${totalIssues}`);
-console.log(`   Updated file: ${DATA_FILE}\n`);
-
-// Summary report
-console.log('📊 SEO Summary Report:');
-console.log(`   Total tools: ${data.tools.length}`);
-console.log(`   Total categories: ${data.categories.length}`);
-const avgKeywords = data.tools.reduce((sum, t) => sum + (t.keywords?.length || 0), 0) / data.tools.length;
-console.log(`   Avg keywords per tool: ${avgKeywords.toFixed(1)}`);
-const longTitles = data.tools.filter(t => (t.seoTitle?.length || 0) > 60).length;
-console.log(`   Tools with long titles: ${longTitles}`);
-const longDescs = data.tools.filter(t => (t.metaDescription?.length || 0) > 160).length;
-console.log(`   Tools with long descriptions: ${longDescs}`);
+fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2) + '\n', 'utf8');
+console.log(`SEO metadata normalized. Titles: ${titleFixes}; descriptions: ${descriptionFixes}; keyword sets: ${keywordFixes}.`);
+console.log(`Checked ${(data.categories || []).length} categories and ${(data.tools || []).length} tools.`);
