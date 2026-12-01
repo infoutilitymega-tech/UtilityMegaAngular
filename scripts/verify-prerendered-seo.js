@@ -168,7 +168,7 @@ for (const route of routes) {
     fail(route + ': canonical mismatch (' + canonical + ')');
   }
   if (page.structuredData) {
-    const schemaTag = html.match(/<script\\b(?=[^>]*\\bid="json-ld")[^>]*>([\\s\\S]*?)<\\/script>/i);
+    const schemaTag = html.match(/<script\b(?=[^>]*\bid="json-ld")[^>]*>([\s\S]*?)<\/script>/i);
     if (!schemaTag) {
       fail(route + ': missing server-rendered JSON-LD');
     } else {
