@@ -14,12 +14,10 @@ const OUTPUT_FILE = path.join(__dirname, '../public/sitemap.xml');
 const OUTPUT_ASSET_FILE = path.join(__dirname, '../src/assets/sitemap.xml');
 
 const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf-8'));
-const today = new Date().toISOString().split('T')[0];
-
 const urls = [];
 
 // Home page
-urls.push({ loc: BASE_URL, priority: '1.0', changefreq: 'daily', lastmod: today });
+urls.push({ loc: BASE_URL, priority: '1.0', changefreq: 'daily' });
 
 // Static pages
 const staticPages = ['/about', '/contact', '/privacy-policy', '/terms-of-use', '/sitemap'];
@@ -33,7 +31,6 @@ for (const cat of data.categories) {
     loc: `${BASE_URL}/${cat.slug}`,
     priority: '0.9',
     changefreq: 'weekly',
-    lastmod: today,
   });
 }
 
@@ -52,7 +49,6 @@ const urlElements = urls
   .map(u => `
   <url>
     <loc>${u.loc}</loc>
-    <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`)
