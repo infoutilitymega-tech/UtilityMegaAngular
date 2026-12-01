@@ -8396,7 +8396,14 @@
           "label": "Aspect Ratio Calculator",
           "url": "https://www.utilitymega.com/utility-tools/aspect-ratio-calculator"
         }
-      ]
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Aspect Ratio Calculator",
+        "description": "Free Aspect Ratio Calculator online. Calculate, scale, and compare video aspect ratios for any resolution — 16:9, 4:3, 21:9, 9:16, and more No signup required.",
+        "url": "https://www.utilitymega.com/utility-tools/aspect-ratio-calculator"
+      }
     },
     {
       "id": "utility-012",
@@ -8461,7 +8468,14 @@
           "label": "Video Bitrate Calculator",
           "url": "https://www.utilitymega.com/utility-tools/utility-tools/bitrate-calculator"
         }
-      ]
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Video Bitrate Calculator",
+        "description": "Free Video Bitrate Calculator online. Calculate video file size from bitrate and duration. Estimate storage requirements for any codec and No signup required.",
+        "url": "https://www.utilitymega.com/utility-tools/bitrate-calculator"
+      }
     },
     {
       "id": "utility-013",
@@ -8527,7 +8541,14 @@
           "label": "Codec Comparison",
           "url": "https://www.utilitymega.com/utility-tools/codec-comparison"
         }
-      ]
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Codec Comparison Tool",
+        "description": "Free Codec Comparison Tool online. Compare video codecs side-by-side — H.264, H.265, AV1, VP9, ProRes, and more. Get codec recommendations No signup required.",
+        "url": "https://www.utilitymega.com/utility-tools/codec-comparison"
+      }
     },
     {
       "id": "utility-014",
@@ -8593,7 +8614,14 @@
           "label": "Color Space Converter",
           "url": "https://www.utilitymega.com/utility-tools/color-space-converter"
         }
-      ]
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Color Space Converter",
+        "description": "Convert colors between HEX, RGB, HSL, HSV, YUV, YCbCr, and CMYK. Includes Rec.709, Rec.2020, DCI-P3 reference and video color space guide. Free online tool.",
+        "url": "https://www.utilitymega.com/utility-tools/color-space-converter"
+      }
     },
     {
       "id": "utility-015",
@@ -8659,7 +8687,14 @@
           "label": "Compression Calculator",
           "url": "https://www.utilitymega.com/utility-tools/compression-calculator"
         }
-      ]
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Video Compression Calculator",
+        "description": "Free Video Compression Calculator online. Get optimal video compression settings for any codec, resolution, and platform. Includes FFmpeg No signup required.",
+        "url": "https://www.utilitymega.com/utility-tools/compression-calculator"
+      }
     },
     {
       "id": "utility-016",
@@ -8725,7 +8760,14 @@
           "label": "Duration Calculator",
           "url": "https://www.utilitymega.com/utility-tools/duration-calculator"
         }
-      ]
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Video Duration Calculator",
+        "description": "Free Video Duration Calculator online. Add multiple video clip durations, convert between timecodes, seconds, minutes, frames, and split No signup required.",
+        "url": "https://www.utilitymega.com/utility-tools/duration-calculator"
+      }
     },
     {
       "id": "utility-017",
@@ -8791,7 +8833,14 @@
           "label": "Frame Rate Converter",
           "url": "https://www.utilitymega.com/utility-tools/frame-rate-converter"
         }
-      ]
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Frame Rate Converter",
+        "description": "Free Frame Rate Converter online. Convert between video frame rates, count frames for any duration, and convert timecodes at any FPS. No signup required.",
+        "url": "https://www.utilitymega.com/utility-tools/frame-rate-converter"
+      }
     },
     {
       "id": "utility-018",
@@ -8857,7 +8906,14 @@
           "label": "Resolution Converter",
           "url": "https://www.utilitymega.com/utility-tools/resolution-converter"
         }
-      ]
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Video Resolution Converter",
+        "description": "Free Video Resolution Converter online. Look up and compare video resolutions, calculate megapixels, find aspect ratios, and see scaled No signup required.",
+        "url": "https://www.utilitymega.com/utility-tools/resolution-converter"
+      }
     },
     {
       "id": "utility-019",
@@ -8923,7 +8979,14 @@
           "label": "Screen Recording Calculator",
           "url": "https://www.utilitymega.com/utility-tools/screen-recording-calculator"
         }
-      ]
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Screen Recording Calculator",
+        "description": "Free Screen Recording Calculator online. Get optimal screen recording settings for any use case — streaming, tutorials, gaming, and No signup required.",
+        "url": "https://www.utilitymega.com/utility-tools/screen-recording-calculator"
+      }
     },
     {
       "id": "utility-020",
@@ -8989,7 +9052,14 @@
           "label": "Subtitle Timing Calculator",
           "url": "https://www.utilitymega.com/utility-tools/subtitle-timing-calculator"
         }
-      ]
+      ],
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Subtitle Timing Calculator",
+        "description": "Free Subtitle Timing Calculator online. Calculate subtitle display duration from word count, shift SRT timecodes, and parse SRT files for No signup required.",
+        "url": "https://www.utilitymega.com/utility-tools/subtitle-timing-calculator"
+      }
     },
     {
       "id": "tool-farmers-001",
