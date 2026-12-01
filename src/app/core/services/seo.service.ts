@@ -116,6 +116,15 @@ export class SeoService {
     this.removeJsonLd('faq-schema');
   }
 
+  setNotFoundMeta(title: string, description: string): void {
+    this.title.setTitle(title);
+    this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ name: 'robots', content: 'noindex, follow' });
+    this.document.head.querySelector('link[rel="canonical"]')?.remove();
+    this.removeJsonLd('json-ld');
+    this.removeJsonLd('faq-schema');
+  }
+
   private canonicalUrl(url: string): string {
     const canonical = new URL(url, SITE_URL);
     canonical.protocol = 'https:';
