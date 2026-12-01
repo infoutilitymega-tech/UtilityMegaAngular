@@ -101,6 +101,7 @@ function expectedPages(data) {
       title: category.seoTitle,
       description: category.metaDescription,
       canonical: category.canonicalUrl,
+      structuredData: category.jsonLd,
       indexable: true,
     });
   }
@@ -109,6 +110,7 @@ function expectedPages(data) {
       title: tool.seoTitle,
       description: tool.metaDescription,
       canonical: tool.canonicalUrl,
+      structuredData: tool.jsonLd,
       indexable: true,
     });
   }
@@ -164,6 +166,24 @@ for (const route of routes) {
   if (page.description && description !== page.description) fail(route + ': meta description mismatch');
   if (page.canonical && canonicalize(canonical) !== canonicalize(page.canonical)) {
     fail(route + ': canonical mismatch (' + canonical + ')');
+  }
+  if (page.structuredData) {
+    const schemaTag = html.match(/<script\\b(?=[^>]*\\bid="json-ld")[^>]*>([\\s\\S]*?)<\\/script>/i);
+    if (!schemaTag) {
+      fail(route + ': missing server-rendered JSON-LD');
+    } else {
+      try {
+        const renderedSchema = JSON.parse(schemaTag[1]);
+        if (renderedSchema['@context'] !== 'https://schema.org') {
+          fail(route + ': JSON-LD context must be https://schema.org');
+        }
+        if (renderedSchema.name !== page.structuredData.name) {
+          fail(route + ': JSON-LD name does not match page data');
+        }
+      } catch (error) {
+        fail(route + ': invalid JSON-LD (' + error.message + ')');
+      }
+    }
   }
   if (title.length > 60 && page.indexable) fail(route + ': title exceeds 60 characters (' + title.length + ')');
   if (description.length > 160 && page.indexable) fail(route + ': description exceeds 160 characters (' + description.length + ')');
