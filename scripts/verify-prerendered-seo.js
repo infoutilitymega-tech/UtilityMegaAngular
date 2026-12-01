@@ -31,17 +31,16 @@ function decodeHtml(value) {
 }
 
 function getAttribute(tag, name) {
-  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const match = tag.match(new RegExp('\\b' + escaped + '\\s*=\\s*([\'" + '"' + "' + " + '])([\\s\\S]*?)\\1', 'i'));
-  return match ? decodeHtml(match[2]) : '';
+  const match = tag.match(new RegExp('\\b' + name + '="([^"]*)"', 'i'));
+  return match ? decodeHtml(match[1]) : '';
 }
 
-function readTag(html, tagName, attributeName, attributeValue) {
+function readMeta(html, name) {
   const tag = html.match(new RegExp(
-    '<' + tagName + '\\b(?=[^>]*\\b' + attributeName + '\\s*=\\s*[\'" + '"' + "' + " + ']' + attributeValue + '[\'" + '"' + "' + " + '])[^>]*>',
+    '<meta\\b(?=[^>]*\\bname="' + name + '")[^>]*>',
     'i'
   ));
-  return tag ? getAttribute(tag[0], 'content') || getAttribute(tag[0], 'href') : '';
+  return tag ? getAttribute(tag[0], 'content') : '';
 }
 
 function canonicalize(value) {
@@ -63,30 +62,40 @@ function htmlPath(route) {
 }
 
 function plainText(value) {
-  return decodeHtml(value.replace(/<script[\s\S]*?<\\/script>/gi, '')
-    .replace(/<style[\s\S]*?<\\/style>/gi, '')
+  return decodeHtml(value
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
     .replace(/<!--([\s\S]*?)-->/g, '')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/\\s+/g, ' ')).trim();
+    .replace(/\s+/g, ' ')
+  ).trim();
 }
 
 function expectedPages(data) {
   const pages = new Map();
-  pages.set('/', { title: 'UtilityMega – 100+ Free Online Tools & Calculators',
+  pages.set('/', {
+    title: 'UtilityMega – 100+ Free Online Tools & Calculators',
     description: 'Explore 100+ free online calculators, image tools, developer utilities, SEO tools and converters. Get fast, private results with no account or download.',
-    canonical: SITE, indexable: true });
-  pages.set('/search', { title: 'Search Tools | UtilityMega',
+    canonical: SITE,
+    indexable: true,
+  });
+  pages.set('/search', {
+    title: 'Search Tools | UtilityMega',
     description: 'Search 100+ free online calculators, converters, generators, image tools and developer utilities.',
-    canonical: SITE + '/search', indexable: false });
+    canonical: SITE + '/search',
+    indexable: false,
+  });
 
   const staticPages = [
-    ['/about', 'https://www.utilitymega.com/about'],
-    ['/contact', 'https://www.utilitymega.com/contact'],
-    ['/privacy-policy', 'https://www.utilitymega.com/privacy-policy'],
-    ['/terms-of-use', 'https://www.utilitymega.com/terms-of-use'],
-    ['/sitemap', 'https://www.utilitymega.com/sitemap'],
+    ['/about', SITE + '/about'],
+    ['/contact', SITE + '/contact'],
+    ['/privacy-policy', SITE + '/privacy-policy'],
+    ['/terms-of-use', SITE + '/terms-of-use'],
+    ['/sitemap', SITE + '/sitemap'],
   ];
-  for (const entry of staticPages) pages.set(entry[0], { canonical: entry[1], indexable: true });
+  for (const entry of staticPages) {
+    pages.set(entry[0], { canonical: entry[1], indexable: true });
+  }
   for (const category of data.categories) {
     pages.set('/' + category.slug, {
       title: category.seoTitle,
@@ -116,7 +125,10 @@ if (!fs.existsSync(ROUTES_FILE)) {
 }
 
 const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
-const routes = fs.readFileSync(ROUTES_FILE, 'utf8').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+const routes = fs.readFileSync(ROUTES_FILE, 'utf8')
+  .split(/\r?\n/)
+  .map(value => value.trim())
+  .filter(Boolean);
 const expected = expectedPages(data);
 const titleOwners = new Map();
 const canonicalOwners = new Map();
@@ -136,12 +148,12 @@ for (const route of routes) {
   }
 
   const html = fs.readFileSync(file, 'utf8');
-  const title = plainText((html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i) || [])[1] || '');
-  const description = readTag(html, 'meta', 'name', '["' + "'" + ']description["' + "'" + ']');
-  const robots = readTag(html, 'meta', 'name', '["' + "'" + ']robots["' + "'" + ']');
-  const canonicalTag = html.match(/<link\\b(?=[^>]*\\brel\\s*=\\s*["' + "'" + ']canonical["' + "'" + '])[^>]*>/i);
+  const title = plainText((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '');
+  const description = readMeta(html, 'description');
+  const robots = readMeta(html, 'robots');
+  const canonicalTag = html.match(/<link\b(?=[^>]*\brel="canonical")[^>]*>/i);
   const canonical = canonicalTag ? getAttribute(canonicalTag[0], 'href') : '';
-  const headingMatch = html.match(/<h1\\b[^>]*>([\\s\\S]*?)<\\/h1>/i);
+  const headingMatch = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
   const heading = headingMatch ? plainText(headingMatch[1]) : '';
 
   if (!title) fail(route + ': missing server-rendered <title>');
@@ -178,7 +190,9 @@ if (!fs.existsSync(sitemapPath)) fail('sitemap.xml is not published in browser o
 if (!fs.existsSync(robotsPath)) fail('robots.txt is not published in browser output');
 if (fs.existsSync(sitemapPath)) {
   const xml = fs.readFileSync(sitemapPath, 'utf8');
-  if (!xml.includes('http://www.sitemaps.org/schemas/sitemap/0.9')) fail('sitemap.xml has an invalid sitemap namespace');
+  if (!xml.includes('http://www.sitemaps.org/schemas/sitemap/0.9')) {
+    fail('sitemap.xml has an invalid sitemap namespace');
+  }
   for (const route of ['/about', '/contact', '/privacy-policy', '/terms-of-use']) {
     if (!xml.includes(SITE + route)) fail('sitemap.xml is missing ' + route);
   }
@@ -188,12 +202,17 @@ if (fs.existsSync(sitemapPath)) {
 }
 if (fs.existsSync(robotsPath)) {
   const robots = fs.readFileSync(robotsPath, 'utf8');
-  if (!robots.includes('Sitemap: ' + SITE + '/sitemap.xml')) fail('robots.txt has a missing or inconsistent sitemap URL');
-  if (/Disallow:\\s*\\/\\*\\.json/i.test(robots)) fail('robots.txt blocks public JSON data required by prerendered pages');
+  if (!robots.includes('Sitemap: ' + SITE + '/sitemap.xml')) {
+    fail('robots.txt has a missing or inconsistent sitemap URL');
+  }
+  if (/Disallow:\s*\/\*\.json/i.test(robots)) {
+    fail('robots.txt blocks public JSON data required by prerendered pages');
+  }
 }
 
 if (process.exitCode) {
   console.error('Checked ' + checked + ' routes; fix the failures above before deploying.');
 } else {
-  console.log('SEO prerender check passed for ' + checked + ' routes (' + data.categories.length + ' categories, ' + data.tools.length + ' tools).');
+  console.log('SEO prerender check passed for ' + checked + ' routes (' +
+    data.categories.length + ' categories, ' + data.tools.length + ' tools).');
 }
