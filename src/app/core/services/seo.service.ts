@@ -1,38 +1,38 @@
-import { Injectable, PLATFORM_ID, TransferState, makeStateKey, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { isPlatformBrowser, isPlatformServer } from '@angular/common';
 import { Category, Tool } from '../models/tool.model';
+
+const SITE_URL = 'https://www.utilitymega.com';
 
 interface MetaOptions {
   title: string;
   description: string;
   url: string;
   image?: string;
+  robots?: string;
 }
-
-const JSONLD_KEY = makeStateKey<unknown>('jsonld');
-const FAQ_SCHEMA_KEY = makeStateKey<unknown>('faqSchema');
 
 @Injectable({ providedIn: 'root' })
 export class SeoService {
+  private readonly document = inject(DOCUMENT);
   private readonly meta = inject(Meta);
   private readonly title = inject(Title);
-  private readonly transferState = inject(TransferState);
-
-  private readonly platformId = inject(PLATFORM_ID);
-
-  private readonly defaultImage = 'https://www.utilitymega.com/assets/og-default.png';
+  private readonly defaultImage = `${SITE_URL}/assets/og-default.png`;
 
   updateMeta(opts: MetaOptions): void {
-    this.title.setTitle(opts.title);
     const image = opts.image ?? this.defaultImage;
 
+    this.title.setTitle(opts.title);
     this.meta.updateTag({ name: 'description', content: opts.description });
-    this.meta.updateTag({ name: 'robots', content: 'index, follow' });
+    this.meta.updateTag({
+      name: 'robots',
+      content: opts.robots ?? 'index, follow, max-image-preview:large',
+    });
 
     this.meta.updateTag({ property: 'og:title', content: opts.title });
     this.meta.updateTag({ property: 'og:description', content: opts.description });
-    this.meta.updateTag({ property: 'og:url', content: opts.url });
+    this.meta.updateTag({ property: 'og:url', content: this.canonicalUrl(opts.url) });
     this.meta.updateTag({ property: 'og:image', content: image });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:site_name', content: 'UtilityMega' });
@@ -47,10 +47,10 @@ export class SeoService {
 
   setHomeMeta(): void {
     this.updateMeta({
-      title: 'UtilityMega — 100+ Free Online Tools | No Login Required',
+      title: 'UtilityMega – 100+ Free Online Tools & Calculators',
       description:
-        'Free online tools for everyone: SIP calculator, EMI calculator, image compressor, JSON formatter, password generator, unit converters and more. 100% free, instant, private.',
-      url: 'https://www.utilitymega.com',
+        'Explore 100+ free online calculators, image tools, developer utilities, SEO tools and converters. Get fast, private results with no account or download.',
+      url: SITE_URL,
     });
 
     this.injectJsonLd(
@@ -58,15 +58,17 @@ export class SeoService {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         name: 'UtilityMega',
-        url: 'https://www.utilitymega.com',
+        url: SITE_URL,
         potentialAction: {
           '@type': 'SearchAction',
-          target: 'https://www.utilitymega.com/search?q={search_term_string}',
+          target: `${SITE_URL}/search?q={search_term_string}`,
           'query-input': 'required name=search_term_string',
         },
       },
       'website-schema'
     );
+    this.removeJsonLd('faq-schema');
+    this.removeJsonLd('json-ld');
   }
 
   setCategoryMeta(cat: Category): void {
@@ -75,6 +77,8 @@ export class SeoService {
       description: cat.metaDescription,
       url: cat.canonicalUrl,
     });
+    this.injectJsonLd(cat.jsonLd, 'json-ld');
+    this.removeJsonLd('faq-schema');
   }
 
   setToolMeta(tool: Tool): void {
@@ -84,80 +88,71 @@ export class SeoService {
       url: tool.canonicalUrl,
     });
 
-    if (isPlatformServer(this.platformId)) {
-      this.transferState.set(JSONLD_KEY, tool.jsonLd);
-      if (tool.faqSchema) {
-        this.transferState.set(FAQ_SCHEMA_KEY, tool.faqSchema);
-      }
-    }
-
-    if (isPlatformBrowser(this.platformId)) {
-      this.injectJsonLd(tool.jsonLd, 'json-ld');
-      if (tool.faqSchema) {
-        this.injectJsonLd(tool.faqSchema, 'faq-schema');
-      }
-    }
-  }
-
-  hydrateSchemas(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-
-    const jsonld = this.transferState.get<unknown>(JSONLD_KEY, null);
-    const faqSchema = this.transferState.get<unknown>(FAQ_SCHEMA_KEY, null);
-
-    if (jsonld) {
-      this.injectJsonLd(jsonld as object, 'json-ld');
-      this.transferState.remove(JSONLD_KEY);
-    }
-
-    if (faqSchema) {
-      this.injectJsonLd(faqSchema as object, 'faq-schema');
-      this.transferState.remove(FAQ_SCHEMA_KEY);
+    this.injectJsonLd(tool.jsonLd, 'json-ld');
+    if (tool.faqSchema) {
+      this.injectJsonLd(tool.faqSchema, 'faq-schema');
+    } else {
+      this.removeJsonLd('faq-schema');
     }
   }
 
   setSearchMeta(query?: string): void {
-    const baseTitle = 'Search Tools | UtilityMega';
-    const baseDesc =
-      'Search from 100+ free online tools like calculators, converters, generators, and more. Fast, private, and no login required.';
+    const cleanQuery = query?.trim();
+    const title = cleanQuery
+      ? `${cleanQuery} - Search Tools | UtilityMega`
+      : 'Search Tools | UtilityMega';
+    const description = cleanQuery
+      ? `Find "${cleanQuery}" and related utilities on UtilityMega. Search 100+ free online tools.`
+      : 'Search 100+ free online calculators, converters, generators, image tools and developer utilities.';
 
-    const title = query ? `${query} - Search Tools | UtilityMega` : baseTitle;
-    const description = query
-      ? `Find "${query}" and related tools on UtilityMega. Explore 100+ free online utilities with instant results.`
-      : baseDesc;
+    this.updateMeta({
+      title,
+      description,
+      // Search result URLs are user-generated and should not create indexable duplicate pages.
+      url: `${SITE_URL}/search`,
+      robots: 'noindex, follow',
+    });
+    this.removeJsonLd('json-ld');
+    this.removeJsonLd('faq-schema');
+  }
 
-    const url = query
-      ? `https://www.utilitymega.com/search?q=${encodeURIComponent(query)}`
-      : 'https://www.utilitymega.com/search';
-
-    this.updateMeta({ title, description, url });
+  private canonicalUrl(url: string): string {
+    const canonical = new URL(url, SITE_URL);
+    canonical.protocol = 'https:';
+    if (canonical.hostname.toLowerCase() === 'utilitymega.com') {
+      canonical.hostname = 'www.utilitymega.com';
+    }
+    canonical.search = '';
+    canonical.hash = '';
+    return canonical.toString();
   }
 
   private setCanonical(url: string): void {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
+    const href = this.canonicalUrl(url);
+    let link = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+
+    if (!link) {
+      link = this.document.createElement('link');
+      link.setAttribute('rel', 'canonical');
+      this.document.head.appendChild(link);
     }
 
-    let link: HTMLLinkElement | null = document.querySelector("link[rel='canonical']");
-    if (!link) {
-      link = document.createElement('link');
-      link.setAttribute('rel', 'canonical');
-      document.head.appendChild(link);
-    }
-    link.setAttribute('href', url);
+    link.setAttribute('href', href);
   }
 
-  private injectJsonLd(data: object, id = 'json-ld'): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-
-    let script = document.getElementById(id);
+  private injectJsonLd(data: object, id: string): void {
+    let script = this.document.getElementById(id) as HTMLScriptElement | null;
     if (!script) {
-      script = document.createElement('script');
+      script = this.document.createElement('script');
       script.id = id;
-      script.setAttribute('type', 'application/ld+json');
-      document.head.appendChild(script);
+      script.type = 'application/ld+json';
+      this.document.head.appendChild(script);
     }
 
     script.textContent = JSON.stringify(data);
+  }
+
+  private removeJsonLd(id: string): void {
+    this.document.getElementById(id)?.remove();
   }
 }
