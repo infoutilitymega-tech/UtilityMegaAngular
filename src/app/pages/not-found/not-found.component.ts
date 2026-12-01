@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
+import { SeoService } from '../../core/services/seo.service';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -29,4 +30,13 @@ import { RouterLink } from '@angular/router';
     .btn-secondary { background: var(--primary-light, #eff6ff); color: var(--primary, #2563eb); padding: 0.75rem 1.5rem; border-radius: 10px; text-decoration: none; font-weight: 600; }
   `]
 })
-export class NotFoundComponent {}
+export class NotFoundComponent implements OnInit {
+  private readonly seo = inject(SeoService);
+
+  ngOnInit(): void {
+    this.seo.setNotFoundMeta(
+      'Page Not Found | UtilityMega',
+      'The page you requested could not be found. Browse free online tools and calculators on UtilityMega.'
+    );
+  }
+}
