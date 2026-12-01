@@ -22,7 +22,7 @@ urls.push({ loc: BASE_URL, priority: '1.0', changefreq: 'daily' });
 // Static pages
 const staticPages = ['/about', '/contact', '/privacy-policy', '/terms-of-use', '/sitemap'];
 for (const page of staticPages) {
-  urls.push({ loc: `${BASE_URL}${page}`, priority: '0.5', changefreq: 'monthly', lastmod: today });
+  urls.push({ loc: `${BASE_URL}${page}`, priority: '0.5', changefreq: 'monthly' });
 }
 
 // Category pages
@@ -40,7 +40,6 @@ for (const tool of data.tools) {
     loc: `${BASE_URL}/${tool.categorySlug}/${tool.slug}`,
     priority: '0.8',
     changefreq: 'monthly',
-    lastmod: today,
   });
 }
 
