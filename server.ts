@@ -22,9 +22,9 @@ export function app(): express.Express {
     maxAge: 0,
     immutable: false,
     setHeaders: (res, filePath) => {
-      if (/\\.(?:js|css|woff2?)$/i.test(filePath)) {
+      if (/\.(?:js|css|woff2?)$/i.test(filePath)) {
         res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-      } else if (/(?:^|[\\/])(?:sitemap\\.xml|robots\\.txt)$/i.test(filePath)) {
+      } else if (/(?:^|[\\/])(?:sitemap\.xml|robots\.txt)$/i.test(filePath)) {
         res.setHeader('Cache-Control', 'public, max-age=3600, must-revalidate');
       } else if (/(?:^|[\\/])assets(?:[\\/]|$)/i.test(filePath)) {
         res.setHeader('Cache-Control', 'public, max-age=86400, must-revalidate');
