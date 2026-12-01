@@ -1,12 +1,7 @@
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://www.utilitymega.com/sitemap.xml
-
-# Block admin/internal paths (if any)
+# Keep crawlable resources, including JavaScript, CSS and public data files, accessible.
 Disallow: /api/
-Disallow: /*.json$
 
-# Crawl-delay for polite bots
-
+Sitemap: https://www.utilitymega.com/sitemap.xml
