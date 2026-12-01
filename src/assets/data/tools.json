@@ -34,7 +34,7 @@
         "twitter:description": "SIP, EMI, BMI, GST, Retirement calculators — 100% free, instant, no login."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Free Online Calculators",
         "description": "Free online calculators for finance, math, and health",
@@ -74,7 +74,7 @@
         "twitter:description": "Compress, resize, convert images free. Browser-based, private, instant."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Free Online Image Tools",
         "description": "Free image compression, resizing, and conversion tools",
@@ -114,7 +114,7 @@
         "twitter:description": "Compress, convert videos free. No watermarks, no account needed."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Free Online Video Tools",
         "description": "Free video compression, conversion, and editing tools",
@@ -154,7 +154,7 @@
         "twitter:description": "JSON, Base64, regex and more developer tools. Free, instant results."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Free Developer Tools",
         "description": "Free developer utilities: JSON formatter, Base64 encoder, regex tester and more",
@@ -194,7 +194,7 @@
         "twitter:description": "Word counter, case converter, text utilities. Free online tools."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Free Text Tools",
         "description": "Free text utilities: word counter, case converter, duplicate remover and more",
@@ -234,7 +234,7 @@
         "twitter:description": "Password generator, hash tools. 100% client-side, no data stored."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Free Online Security Tools",
         "description": "Free security tools: password generator, hash generator, strength checker",
@@ -274,7 +274,7 @@
         "twitter:description": "Meta tags, keyword density, readability. Free SEO tools, no signup."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Free SEO Tools",
         "description": "Free SEO tools: meta tag generator, keyword density checker, readability analyzer",
@@ -315,7 +315,7 @@
         "twitter:description": "Length, weight, temperature converters. Free, accurate, instant."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Free Unit Converters",
         "description": "Free unit converters for length, weight, temperature, area, speed and more",
@@ -355,7 +355,7 @@
         "twitter:description": "QR codes, URL tools and more everyday utilities. Free, no login."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Free Online Utility Tools",
         "description": "Free utility tools: QR code generator, URL encoder, IP lookup, color picker and more",
@@ -395,7 +395,7 @@
         "twitter:description": "Crop yield, fertilizer, irrigation tools for farmers. Free online."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Free Farmers Tools",
         "description": "Free agricultural tools: crop yield, fertilizer, irrigation calculators",
@@ -497,7 +497,7 @@
         "twitter:description": "Calculate SIP returns with step-up option, donut chart and year-wise table. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "SIP Calculator",
         "description": "Calculate systematic investment plan returns with step-up SIP, year-wise growth chart, and donut breakdown.",
@@ -534,7 +534,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -659,7 +659,7 @@
         "twitter:description": "Calculate home, car, personal loan EMI with amortization schedule. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "EMI Calculator",
         "description": "Calculate loan EMI for home, car, or personal loans with amortization schedule and principal-interest breakdown.",
@@ -696,7 +696,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -795,7 +795,7 @@
         "twitter:description": "Calculate exact age in years, months, days, hours. Birthday countdown. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Age Calculator",
         "description": "Calculate exact age in years, months, days, hours, and minutes from date of birth.",
@@ -832,7 +832,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -923,7 +923,7 @@
         "twitter:description": "Calculate BMI, check healthy weight range, BMI category. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "BMI Calculator",
         "description": "Calculate Body Mass Index with healthy weight range and BMI category based on WHO standards.",
@@ -960,7 +960,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -1051,7 +1051,7 @@
         "twitter:description": "TDEE, BMR, daily calorie needs for weight loss or gain. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Calorie Calculator",
         "description": "Calculate daily calorie needs, BMR, and TDEE for weight loss, maintenance, or muscle gain.",
@@ -1088,7 +1088,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -1178,7 +1178,7 @@
         "twitter:description": "Compound interest with growth chart, all compounding frequencies. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Compound Interest Calculator",
         "description": "Calculate compound interest on investments with annual, quarterly, monthly, or daily compounding.",
@@ -1215,7 +1215,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -1305,7 +1305,7 @@
         "twitter:description": "Discount price, savings, original price calculator. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Discount Calculator",
         "description": "Calculate discounted price, savings amount, and percentage off instantly.",
@@ -1342,7 +1342,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -1433,7 +1433,7 @@
         "twitter:description": "GST calculator for all slabs. CGST SGST breakdown. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "GST Calculator",
         "description": "Calculate GST amount and final price for 5%, 12%, 18%, and 28% GST slabs with CGST/SGST breakdown.",
@@ -1474,7 +1474,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -1564,7 +1564,7 @@
         "twitter:description": "Percentage calculations — all types. Free online tool."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Percentage Calculator",
         "description": "Calculate percentages, percentage change, and what percent one number is of another.",
@@ -1601,7 +1601,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -1701,7 +1701,7 @@
         "twitter:description": "Plan retirement corpus with inflation adjustment. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Retirement Calculator",
         "description": "Plan your retirement corpus with monthly savings, expected returns, and inflation adjustment.",
@@ -1742,7 +1742,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -1840,7 +1840,7 @@
         "twitter:description": "Calculate PPF returns, maturity amount, year-wise balance. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "PPF Calculator",
         "description": "Calculate Public Provident Fund maturity amount with year-wise balance breakdown.",
@@ -1877,7 +1877,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -1967,7 +1967,7 @@
         "twitter:description": "Calculate FD maturity amount, total interest, effective yield. Multiple compounding frequencies."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "FD Calculator",
         "description": "Calculate Fixed Deposit maturity amount, interest earned, and effective yield with various compounding frequencies.",
@@ -2004,7 +2004,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -2094,7 +2094,7 @@
         "twitter:description": "Calculate RD maturity amount, total deposits, interest earned."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "RD Calculator",
         "description": "Calculate Recurring Deposit maturity amount, total deposits, and interest earned.",
@@ -2131,7 +2131,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -2221,7 +2221,7 @@
         "twitter:description": "Calculate CAGR, future value, or initial value. Investment growth analysis."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "CAGR Calculator",
         "description": "Calculate Compound Annual Growth Rate for investments, revenue, or any metric over time.",
@@ -2258,7 +2258,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -2348,7 +2348,7 @@
         "twitter:description": "Compare loan options, see EMI, total interest, total cost. Find better deal."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Loan Comparison Calculator",
         "description": "Compare two loan options side-by-side to find the better deal with EMI, interest, and total cost analysis.",
@@ -2385,7 +2385,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -2479,7 +2479,7 @@
         "twitter:description": "Add or remove VAT. Calculate VAT amount, net, and gross price."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "VAT Calculator",
         "description": "Calculate VAT (Value Added Tax) amount and net/gross price for any VAT rate.",
@@ -2516,7 +2516,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -2606,7 +2606,7 @@
         "twitter:description": "Calculate tip, split bill, per-person share. Easy restaurant bill calculator."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Tip Calculator",
         "description": "Calculate tip amount, total bill, and per-person share for restaurants, cafes, and services.",
@@ -2643,7 +2643,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -2734,7 +2734,7 @@
         "twitter:description": "Convert USD, EUR, GBP, INR and more. Real-time exchange rates."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Currency Converter",
         "description": "Convert between major world currencies with real-time exchange rates.",
@@ -2771,7 +2771,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -2862,7 +2862,7 @@
         "twitter:description": "Estimate trip fuel cost, fuel required, cost per km. Plan your road trip budget."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Fuel Cost Calculator",
         "description": "Calculate fuel cost for a trip based on distance, fuel efficiency, and fuel price.",
@@ -2899,7 +2899,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -2999,7 +2999,7 @@
         "twitter:description": "Compress JPG, PNG, WebP images free. 40-80% size reduction. Private, browser-based."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Image Compressor",
         "description": "Compress JPG, PNG, WebP images online without quality loss. Browser-based, private processing.",
@@ -3036,7 +3036,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -3144,7 +3144,7 @@
         "twitter:description": "Resize images to exact pixels, percentage or social media presets. Free, instant."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Image Resizer",
         "description": "Resize images to exact pixel dimensions with aspect ratio lock and social media presets.",
@@ -3181,7 +3181,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -3289,7 +3289,7 @@
         "twitter:description": "Convert JPG, PNG, WebP, GIF formats free. Browser-based."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Image Converter",
         "description": "Convert images between JPG, PNG, WebP, GIF, and BMP formats online for free.",
@@ -3326,7 +3326,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -3434,7 +3434,7 @@
         "twitter:description": "Crop images visually. Aspect ratio presets. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Image Cropper",
         "description": "Crop images to custom dimensions or preset aspect ratios with a visual drag-and-drop editor.",
@@ -3471,7 +3471,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -3570,7 +3570,7 @@
         "twitter:description": "Flip, mirror and rotate images. Any angle. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Image Flip & Rotate",
         "description": "Flip images horizontally or vertically and rotate by any angle with real-time preview.",
@@ -3607,7 +3607,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -3706,7 +3706,7 @@
         "twitter:description": "Add text or logo watermarks. Custom position. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Image Watermark Tool",
         "description": "Add text or logo watermarks to images with custom position, opacity, and size.",
@@ -3743,7 +3743,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -3841,7 +3841,7 @@
         "twitter:description": "Convert PNG to JPG with custom quality. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "PNG to JPG Converter",
         "description": "Convert PNG images to JPG format with custom quality settings and transparency handling.",
@@ -3878,7 +3878,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -3976,7 +3976,7 @@
         "twitter:description": "Convert JPG to PNG for lossless quality. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "JPG to PNG Converter",
         "description": "Convert JPG images to PNG format for lossless quality and transparency support.",
@@ -4013,7 +4013,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -4112,7 +4112,7 @@
         "twitter:description": "Extract HEX, RGB, HSL colors. Palette extraction. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Image Color Picker",
         "description": "Pick and extract colors from any image with HEX, RGB, and HSL color codes.",
@@ -4149,7 +4149,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -4249,7 +4249,7 @@
         "twitter:description": "Convert images to Base64 data URI. Encode & decode. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Image to Base64 Converter",
         "description": "Convert images to Base64 data URI for embedding in HTML, CSS, or JSON.",
@@ -4286,7 +4286,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -4379,7 +4379,7 @@
         "twitter:description": "Generate SEO, Open Graph, and Twitter Card meta tags. Live SERP preview."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Meta Tag Generator",
         "description": "Generate complete HTML meta tags for SEO, Open Graph, and Twitter Cards with live SERP preview.",
@@ -4416,7 +4416,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -4509,7 +4509,7 @@
         "twitter:description": "Analyze keyword frequency, density, and over-optimization risk."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Keyword Density Checker",
         "description": "Analyze keyword frequency, density percentage, and over-optimization risk in your content.",
@@ -4546,7 +4546,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -4631,7 +4631,7 @@
         "twitter:description": "Flesch-Kincaid score, reading level, improvement suggestions."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Readability Checker",
         "description": "Analyze content readability with Flesch Reading Ease, Flesch-Kincaid Grade, and actionable improvement suggestions.",
@@ -4668,7 +4668,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -4753,7 +4753,7 @@
         "twitter:description": "Create robots.txt with custom rules, crawl delay, sitemap references."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Robots.txt Generator",
         "description": "Generate a valid robots.txt file with custom user-agent rules, crawl delays, and sitemap references.",
@@ -4790,7 +4790,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -4874,7 +4874,7 @@
         "twitter:description": "Create sitemap.xml with custom URLs, change frequency, priority."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "XML Sitemap Generator",
         "description": "Generate a valid XML sitemap with custom URLs, change frequencies, priorities, and last-modified dates.",
@@ -4911,7 +4911,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -4995,7 +4995,7 @@
         "twitter:description": "Preview social share cards for Facebook, Twitter, LinkedIn, WhatsApp."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Open Graph Tester",
         "description": "Preview how your webpage looks when shared on Facebook, Twitter/X, WhatsApp, and LinkedIn.",
@@ -5032,7 +5032,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -5117,7 +5117,7 @@
         "twitter:description": "Generate JSON-LD schema for rich results: FAQ, Product, Article, Breadcrumbs."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Schema Markup Generator",
         "description": "Generate JSON-LD schema markup for Articles, Products, FAQs, Breadcrumbs, and Organizations.",
@@ -5154,7 +5154,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -5238,7 +5238,7 @@
         "twitter:description": "Core Web Vitals, Lighthouse scores, performance optimization tips."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Page Speed Analyzer",
         "description": "Analyze website performance and Core Web Vitals using Google PageSpeed Insights API.",
@@ -5275,7 +5275,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -5360,7 +5360,7 @@
         "twitter:description": "Domain authority, PageRank, backlink profile analysis. Free tool."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Backlink Checker",
         "description": "Check domain authority, PageRank score, and backlink profile data for any website.",
@@ -5397,7 +5397,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -5482,7 +5482,7 @@
         "twitter:description": "Google search result preview, title/description length checker, mobile/desktop views."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "SERP Preview Tool",
         "description": "Preview how your page appears in Google search results with keyword highlighting and mobile/desktop views.",
@@ -5519,7 +5519,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -5619,7 +5619,7 @@
         "twitter:description": "Convert meters, feet, inches, km, miles and more. Free, instant, visual comparison."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Length Converter",
         "description": "Convert between metric, imperial, nautical and astronomical length units with visual comparison bars.",
@@ -5656,7 +5656,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -5764,7 +5764,7 @@
         "twitter:description": "Convert °C to °F, Kelvin and more. Instant, free, with conversion formulas."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Temperature Converter",
         "description": "Convert between Celsius, Fahrenheit, Kelvin, and Rankine temperature scales with formulas and key reference points.",
@@ -5801,7 +5801,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -5909,7 +5909,7 @@
         "twitter:description": "Convert m², acres, hectares, square feet and more. Free and instant."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Area Converter",
         "description": "Convert between metric and imperial area units including square meters, acres, hectares, and square feet.",
@@ -5946,7 +5946,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -6054,7 +6054,7 @@
         "twitter:description": "Convert liters, gallons, cups, mL and more. US and UK units. Free and instant."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Volume Converter",
         "description": "Convert between metric, US customary, and UK imperial volume units including liters, gallons, cups, and fluid ounces.",
@@ -6091,7 +6091,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -6199,7 +6199,7 @@
         "twitter:description": "Convert km/h, mph, knots, Mach and speed of light. Free and instant."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Speed Converter",
         "description": "Convert between km/h, mph, m/s, knots, Mach number and more speed units instantly.",
@@ -6236,7 +6236,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -6344,7 +6344,7 @@
         "twitter:description": "Convert seconds, minutes, hours, days, weeks, years, milliseconds and more."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Time Converter",
         "description": "Convert between all time units from picoseconds to centuries.",
@@ -6381,7 +6381,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -6489,7 +6489,7 @@
         "twitter:description": "Convert Pa, kPa, bar, PSI, atm, Torr, mmHg and more. Free and instant."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Pressure Converter",
         "description": "Convert between Pascal, bar, PSI, atmospheres, Torr, mmHg and other pressure units.",
@@ -6526,7 +6526,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -6634,7 +6634,7 @@
         "twitter:description": "Convert joules, kWh, calories, kilocalories, BTU, eV and more. Free and instant."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Energy Converter",
         "description": "Convert between joules, kilowatt-hours, calories, BTU, and other energy units.",
@@ -6671,7 +6671,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -6779,7 +6779,7 @@
         "twitter:description": "Convert GB, MB, KB, bits, GiB, MiB, Mbps and more. Free and instant."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Data Storage Converter",
         "description": "Convert between decimal (SI) and binary (IEC) digital storage units, plus data transfer rates.",
@@ -6816,7 +6816,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -6924,7 +6924,7 @@
         "twitter:description": "Convert MPG, km/L, L/100km, miles/liter and more. Free and instant."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Fuel Efficiency Converter",
         "description": "Convert between MPG (US and UK), km/L, L/100km and other fuel economy units.",
@@ -6961,7 +6961,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -7066,7 +7066,7 @@
         "twitter:description": "Generate QR codes for URLs, WiFi, vCards, emails. Custom colors. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "QR Code Generator",
         "description": "Generate QR codes for URLs, WiFi, contacts, emails, SMS, and location with custom colors and styles.",
@@ -7103,7 +7103,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -7207,7 +7207,7 @@
         "twitter:description": "Generate EAN-13, Code 128, UPC-A, ITF-14 barcodes. Auto check-digit. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Barcode Generator",
         "description": "Generate professional barcodes in Code 128, EAN-13, EAN-8, UPC-A, Code 39, ITF-14, and MSI formats.",
@@ -7244,7 +7244,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -7340,7 +7340,7 @@
         "twitter:description": "HEX, RGB, HSL color picker. Color harmony, shades, tints. CSS/Tailwind output."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Color Picker",
         "description": "Advanced color picker with HEX, RGB, HSL sliders, color harmony, shades, tints, and CSS output.",
@@ -7377,7 +7377,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -7473,7 +7473,7 @@
         "twitter:description": "IP geolocation, ISP, ASN, timezone lookup. Free, instant."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "IP Lookup Tool",
         "description": "Look up IP address geolocation, ISP, timezone, ASN, and other details for any IP or domain.",
@@ -7510,7 +7510,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -7606,7 +7606,7 @@
         "twitter:description": "Encode, decode, parse, and build URLs. Free online tool."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "URL Encoder & Decoder",
         "description": "Encode and decode URLs, parse URL components, and build URLs with query parameters.",
@@ -7643,7 +7643,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -7739,7 +7739,7 @@
         "twitter:description": "Convert epoch timestamps to dates and back. Seconds, milliseconds, timezone support."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Unix Timestamp Converter",
         "description": "Convert Unix timestamps to human-readable dates and vice versa, with timezone support and a live clock.",
@@ -7776,7 +7776,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -7872,7 +7872,7 @@
         "twitter:description": "Convert binary, octal, decimal, hex, and custom bases. Bit-level display."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Number Base Converter",
         "description": "Convert numbers between binary, octal, decimal, hexadecimal, and any base from 2 to 36.",
@@ -7909,7 +7909,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -8005,7 +8005,7 @@
         "twitter:description": "Convert Arabic to Roman numerals and back. Step-by-step breakdown."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Roman Numeral Converter",
         "description": "Convert Arabic numbers to Roman numerals and Roman numerals to numbers with step-by-step breakdown.",
@@ -8042,7 +8042,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -8141,7 +8141,7 @@
         "twitter:description": "Text to Morse code, Morse to text. Audio playback, visual display."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Morse Code Converter",
         "description": "Encode text to Morse code and decode Morse code to text with audio playback and visual dot-dash display.",
@@ -8178,7 +8178,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -8274,7 +8274,7 @@
         "twitter:description": "Measure pixels, cm, inches on screen. Draggable, rotatable ruler. DPI calibration."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Screen Ruler",
         "description": "Measure elements on screen in pixels, centimeters, or inches using a draggable on-screen ruler with DPI calibration.",
@@ -8311,7 +8311,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -9067,7 +9067,7 @@
         "twitter:description": "Estimate yield, income, profit for 10 Indian crops. Acres, bigha, hectares."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Crop Yield Calculator",
         "description": "Estimate crop yield, gross income, net profit and ROI for 10 major Indian crops in acres, bigha or hectares.",
@@ -9108,7 +9108,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -9206,7 +9206,7 @@
         "twitter:description": "Calculate Urea, DAP, MOP doses. Soil test based. ICAR recommendations."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Fertilizer NPK Calculator",
         "description": "Calculate exact Urea, DAP and MOP quantities from soil test NPK values based on ICAR crop recommendations.",
@@ -9247,7 +9247,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -9345,7 +9345,7 @@
         "twitter:description": "Calculate water requirement, pump run time, irrigation schedule."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Irrigation Water Calculator",
         "description": "Calculate irrigation water requirements, pump run time and irrigation schedule by crop, soil and method.",
@@ -9386,7 +9386,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -9484,7 +9484,7 @@
         "twitter:description": "Lime and sulphur doses. Nutrient availability chart. Crop pH preferences."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Soil pH Calculator",
         "description": "Check soil pH, see nutrient availability, and calculate lime or sulphur dose to correct soil acidity or alkalinity.",
@@ -9525,7 +9525,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -9623,7 +9623,7 @@
         "twitter:description": "Seed quantity per acre, seed cost, plant population. Broadcast, line, transplant methods."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Seed Rate Calculator",
         "description": "Calculate seed quantity, seed cost and optimum plant population for 8 major crops based on sowing method and germination %.",
@@ -9664,7 +9664,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -9762,7 +9762,7 @@
         "twitter:description": "Calculate pesticide quantity, water, per-tank mixing. Safety guidelines."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Pesticide Dose Calculator",
         "description": "Calculate pesticide quantity, total water and per-tank mixing guide for accurate and safe pesticide application.",
@@ -9803,7 +9803,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -9901,7 +9901,7 @@
         "twitter:description": "Track income, expenses, net profit. Farm P&L statement."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Farm Income & Profit Calculator",
         "description": "Track all farm income sources and expenses to calculate net profit, margin and income per acre for a full season P&L.",
@@ -9942,7 +9942,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -10040,7 +10040,7 @@
         "twitter:description": "Daily feed ration, monthly feed cost for cows, buffaloes, goats, poultry."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Livestock Feed Calculator",
         "description": "Calculate daily feed ration and monthly feed cost for cows, buffaloes, goats, sheep, pigs, poultry and bullocks.",
@@ -10081,7 +10081,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -10179,7 +10179,7 @@
         "twitter:description": "Crop recommendations by state and month. Sowing calendar, seasonal alerts."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Weather-Based Crop Advisor",
         "description": "Get crop recommendations, sowing calendar and seasonal alerts for your state and month in India.",
@@ -10220,7 +10220,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -10318,7 +10318,7 @@
         "twitter:description": "Calculate income at MSP for Rice, Wheat, Cotton, Tur, Mustard. Compare with market price."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "MSP Calculator 2024–25",
         "description": "Calculate expected income at government MSP 2024–25 rates vs market price for all 24 Kharif and Rabi crops.",
@@ -10359,7 +10359,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -10458,7 +10458,7 @@
         "twitter:description": "Format, validate, minify JSON. Tree view, syntax highlighting. Free."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "JSON Formatter & Validator",
         "description": "Format, validate, and beautify JSON data with syntax highlighting and collapsible tree view.",
@@ -10495,7 +10495,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -10595,7 +10595,7 @@
         "twitter:description": "Encode text/files to Base64, decode Base64 to text. URL-safe, data URI, image preview."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Base64 Encoder & Decoder",
         "description": "Encode and decode Base64 strings for text, files, and images with URL-safe support.",
@@ -10632,7 +10632,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -10731,7 +10731,7 @@
         "twitter:description": "Test regex patterns, capture groups, match highlighting. Common patterns library."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Regex Tester",
         "description": "Test and debug regular expressions with real-time match highlighting and capture group extraction.",
@@ -10768,7 +10768,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -10867,7 +10867,7 @@
         "twitter:description": "Generate UUID v4, v1, v5, ULID. Bulk generation, format options, validator."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "UUID Generator",
         "description": "Generate UUID v1, v4, v5, and ULID identifiers with bulk generation and format options.",
@@ -10904,7 +10904,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -11003,7 +11003,7 @@
         "twitter:description": "Build cron schedules visually. Next run times, presets, human-readable description."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Cron Expression Generator",
         "description": "Build and validate cron expressions with a visual schedule builder and next-run preview.",
@@ -11040,7 +11040,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -11139,7 +11139,7 @@
         "twitter:description": "HEX, RGB, HSL, CMYK conversion. Shades, tints, CSS/Tailwind output."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Color Converter",
         "description": "Convert colors between HEX, RGB, HSL, HSV, and CMYK with shades, tints, and named colors palette.",
@@ -11176,7 +11176,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -11275,7 +11275,7 @@
         "twitter:description": "Compare text and code. Side-by-side/unified views. Line-level diff."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Diff Checker",
         "description": "Compare two texts or code snippets side-by-side or in unified view with line-level diff.",
@@ -11312,7 +11312,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -11411,7 +11411,7 @@
         "twitter:description": "Live Markdown preview, toolbar, export to .md/.html, word count, reading time."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Markdown Editor",
         "description": "Write and preview Markdown with live HTML rendering, toolbar, and export to .md or .html.",
@@ -11448,7 +11448,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -11547,7 +11547,7 @@
         "twitter:description": "Decode JWT tokens, inspect header, payload, expiry status. All algorithms supported."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "JWT Decoder",
         "description": "Decode and inspect JWT tokens to view header, payload claims, and expiry status.",
@@ -11584,7 +11584,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -11682,7 +11682,7 @@
         "twitter:description": "Strong random passwords, passphrases, entropy score, crack time estimate. 100% client-side."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Password Generator",
         "description": "Generate cryptographically secure random passwords with custom length, charset, passphrase mode, and batch generation.",
@@ -11719,7 +11719,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -11817,7 +11817,7 @@
         "twitter:description": "Entropy score, crack time estimates, pattern detection, improvement suggestions."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Password Strength Checker",
         "description": "Check password strength with entropy analysis, pattern detection, crack time estimation, and improvement suggestions.",
@@ -11854,7 +11854,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -11953,7 +11953,7 @@
         "twitter:description": "HMAC-SHA256, HMAC-SHA512. Hex, Base64, Base64URL output. Webhook and API signing."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "HMAC Generator",
         "description": "Generate HMAC-SHA256 and HMAC-SHA512 message authentication codes for API signing and webhook verification.",
@@ -11990,7 +11990,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -12089,7 +12089,7 @@
         "twitter:description": "Check SSL expiry, issuer, TLS version, cipher suite, certificate chain."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "SSL Certificate Checker",
         "description": "Check SSL certificate validity, expiry date, TLS version, cipher suite, and certificate chain for any domain.",
@@ -12126,7 +12126,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -12225,7 +12225,7 @@
         "twitter:description": "Test CORS headers, preflight requests, get Express/Nginx/Apache fixes."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "CORS Tester",
         "description": "Test CORS headers for any URL, diagnose cross-origin errors, and get exact server configuration fixes.",
@@ -12262,7 +12262,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -12361,7 +12361,7 @@
         "twitter:description": "Build Content Security Policy visually. Security score, presets, server config."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "CSP Generator",
         "description": "Build Content Security Policy headers visually with a security score, ready-made presets, and Nginx output.",
@@ -12398,7 +12398,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -12497,7 +12497,7 @@
         "twitter:description": "Generate bcrypt hashes, verify passwords, cost factor guide. Why bcrypt is better than SHA."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Bcrypt Generator",
         "description": "Generate bcrypt password hashes with configurable cost factor and verify passwords against bcrypt hashes.",
@@ -12534,7 +12534,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -12625,7 +12625,7 @@
         "twitter:description": "Word count, character count, reading time, readability score. Free online tool."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Word Counter",
         "description": "Count words, characters, sentences, paragraphs with readability scores, reading time and keyword frequency.",
@@ -12662,7 +12662,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -12753,7 +12753,7 @@
         "twitter:description": "12 case formats: camelCase, snake_case, kebab-case, PascalCase and more."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Text Case Converter",
         "description": "Convert text between 12 case formats: UPPERCASE, lowercase, Title Case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, dot.case and more.",
@@ -12790,7 +12790,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -12880,7 +12880,7 @@
         "twitter:description": "Generate placeholder text. Words, sentences, paragraphs. Multiple flavors."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Lorem Ipsum Generator",
         "description": "Generate lorem ipsum placeholder text in words, sentences or paragraphs with HTML tags and 5 text flavors.",
@@ -12917,7 +12917,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -13007,7 +13007,7 @@
         "twitter:description": "Remove duplicate lines, unique list extractor, deduplicate text."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Duplicate Line Remover",
         "description": "Remove duplicate lines from text with case sensitivity, trim options, sort and keep-first/last control.",
@@ -13044,7 +13044,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -13134,7 +13134,7 @@
         "twitter:description": "Find and replace text with regex. Case-sensitive, whole word, replace all."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Find and Replace",
         "description": "Find and replace text with regex support, case sensitivity, whole word matching and match navigation.",
@@ -13171,7 +13171,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -13262,7 +13262,7 @@
         "twitter:description": "Generate clean URL slugs. Hyphens, underscores, remove stop words."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Text to Slug Converter",
         "description": "Convert any title or text into a clean URL slug with separator, case, max-length and stop-word options.",
@@ -13299,7 +13299,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -13389,7 +13389,7 @@
         "twitter:description": "Reverse characters, words, lines, sentences. Flip text upside down or mirror."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Text Reverser",
         "description": "Reverse characters, words, lines or sentences — or flip text upside down and mirror it.",
@@ -13426,7 +13426,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -13517,7 +13517,7 @@
         "twitter:description": "Sort lines A-Z, Z-A, by length, random shuffle. Remove duplicates."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Line Sorter",
         "description": "Sort lines alphabetically, by length or randomly with deduplication, whitespace trimming and case control.",
@@ -13554,7 +13554,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -13646,7 +13646,7 @@
         "twitter:description": "8 formats: HTML, URL, Base64, Hex, Binary, Unicode, ASCII, ROT13."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "String Encoder & Decoder",
         "description": "Encode and decode strings as HTML entities, URL, Base64, Hex, Binary, Unicode escape, ASCII and ROT13.",
@@ -13683,7 +13683,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -13773,7 +13773,7 @@
         "twitter:description": "Compare texts, see additions and deletions. Side-by-side or unified view."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Text Diff Highlighter",
         "description": "Compare two texts side-by-side or unified with highlighted additions, deletions and unchanged content.",
@@ -13810,7 +13810,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -13900,7 +13900,7 @@
         "twitter:description": "Reduce video size with H.264/H.265/VP9. Estimated output size preview."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Video Compressor",
         "description": "Reduce video file size while preserving quality with resolution, codec, and target file size options.",
@@ -13937,7 +13937,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -14027,7 +14027,7 @@
         "twitter:description": "Convert between MP4, WebM, MOV, AVI, MKV, GIF. Codec and resolution control."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Video Converter",
         "description": "Convert video between MP4, WebM, MOV, AVI, MKV and GIF formats with codec and resolution control.",
@@ -14064,7 +14064,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -14154,7 +14154,7 @@
         "twitter:description": "Trim video clips with visual timeline, drag handles, quick presets."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Video Trimmer",
         "description": "Trim video clips to exact start and end points with a visual timeline and drag handles.",
@@ -14191,7 +14191,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -14281,7 +14281,7 @@
         "twitter:description": "Create animated GIFs from video. Size, frame rate, quality control."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "GIF Maker",
         "description": "Convert video clips to animated GIFs with control over size, frame rate, quality and loop count.",
@@ -14318,7 +14318,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -14408,7 +14408,7 @@
         "twitter:description": "Extract audio from video. MP3, AAC, WAV, FLAC, OGG output. Bitrate control."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Video to MP3 Extractor",
         "description": "Extract audio from any video file and save as MP3, AAC, WAV, OGG, FLAC or M4A.",
@@ -14445,7 +14445,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -14535,7 +14535,7 @@
         "twitter:description": "Combine video clips, add transitions, reorder clips. Merge MP4/WebM."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Video Merger",
         "description": "Combine multiple video clips into one video with transitions, custom order and output settings.",
@@ -14572,7 +14572,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -14662,7 +14662,7 @@
         "twitter:description": "Record screen without extension. Microphone audio, pause/resume, WebM output."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Screen Recorder",
         "description": "Record your screen, window or browser tab with the browser's MediaRecorder API — no extension needed.",
@@ -14699,7 +14699,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -14789,7 +14789,7 @@
         "twitter:description": "Speed up or slow down video. Pitch preservation, live preview."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Video Speed Changer",
         "description": "Speed up or slow down any video from 0.25x to 4x with optional pitch preservation.",
@@ -14826,7 +14826,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -14916,7 +14916,7 @@
         "twitter:description": "Rotate video 90°/180°/270°, flip horizontally/vertically. Fix orientation."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Video Rotate & Flip",
         "description": "Rotate video 90°, 180°, 270° or flip/mirror horizontally and vertically.",
@@ -14953,7 +14953,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -15043,7 +15043,7 @@
         "twitter:description": "Add subtitles to video, import SRT, customize style, burn in."
       },
       "jsonLd": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Video Subtitle Adder",
         "description": "Add subtitles to video with an in-browser editor — create, import SRT, customize style and burn in.",
@@ -15080,7 +15080,7 @@
         }
       },
       "faqSchema": {
-        "@context": "https://www.schema.org",
+        "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
           {
