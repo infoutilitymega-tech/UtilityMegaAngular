@@ -74,6 +74,19 @@ function normalize(item, type) {
     }
     issues.push('description');
   }
+  if (item.jsonLd && typeof item.jsonLd === 'object') {
+    item.jsonLd['@context'] = 'https://schema.org';
+  } else if (type === 'tool') {
+    item.jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: clean(item.name),
+      description: clean(item.metaDescription),
+      url: clean(item.canonicalUrl),
+    };
+    issues.push('schema');
+  }
+
   if (type === 'tool' && (!Array.isArray(item.keywords) || item.keywords.length < 8)) {
     item.keywords = generateKeywords(item);
     issues.push('keywords');
@@ -89,6 +102,7 @@ const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
 let titleFixes = 0;
 let descriptionFixes = 0;
 let keywordFixes = 0;
+let schemaFixes = 0;
 
 for (const category of data.categories || []) {
   for (const issue of normalize(category, 'category')) {
@@ -101,9 +115,10 @@ for (const tool of data.tools || []) {
     if (issue === 'title') titleFixes++;
     if (issue === 'description') descriptionFixes++;
     if (issue === 'keywords') keywordFixes++;
+    if (issue === 'schema') schemaFixes++;
   }
 }
 
 fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2) + '\n', 'utf8');
-console.log(`SEO metadata normalized. Titles: ${titleFixes}; descriptions: ${descriptionFixes}; keyword sets: ${keywordFixes}.`);
+console.log(`SEO metadata normalized. Titles: ${titleFixes}; descriptions: ${descriptionFixes}; keyword sets: ${keywordFixes}; schemas: ${schemaFixes}.`);
 console.log(`Checked ${(data.categories || []).length} categories and ${(data.tools || []).length} tools.`);
