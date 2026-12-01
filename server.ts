@@ -16,13 +16,20 @@ export function app(): express.Express {
   server.set('view engine', 'html');
   server.set('views', browserDistFolder);
 
-  // Static files
+  // Use long immutable caching only for versioned build assets. Sitemap and
+  // robots.txt must refresh promptly after a deployment.
   server.get('*.*', express.static(browserDistFolder, {
-    maxAge: '1y',
-    immutable: true,
+    maxAge: 0,
+    immutable: false,
     setHeaders: (res, filePath) => {
-      if (/\.(?:js|css|png|jpg|jpeg|gif|svg|webp|avif|woff2?)$/i.test(filePath)) {
+      if (/\\.(?:js|css|woff2?)$/i.test(filePath)) {
         res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      } else if (/(?:^|[\\/])(?:sitemap\\.xml|robots\\.txt)$/i.test(filePath)) {
+        res.setHeader('Cache-Control', 'public, max-age=3600, must-revalidate');
+      } else if (/(?:^|[\\/])assets(?:[\\/]|$)/i.test(filePath)) {
+        res.setHeader('Cache-Control', 'public, max-age=86400, must-revalidate');
+      } else {
+        res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
       }
     },
   }));
