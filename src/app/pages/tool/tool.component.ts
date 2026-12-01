@@ -1,7 +1,7 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, OnInit, PLATFORM_ID, Type, ViewChild, ViewContainerRef, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CommonModule, NgOptimizedImage, isPlatformBrowser } from '@angular/common';
-import { switchMap } from 'rxjs/operators';
+import { map, switchMap } from 'rxjs/operators';
 import { CmsService } from '../../core/services/cms.service';
 import { SeoService } from '../../core/services/seo.service';
 import { BreadcrumbComponent } from '../../shared/components/breadcrumb/breadcrumb.component';
@@ -321,10 +321,25 @@ private vcr!: ViewContainerRef;
 
   ngOnInit() {
     this.route.paramMap.pipe(
-      switchMap(p => this.cms.getTool(p.get('category')!, p.get('tool')!)),
+      switchMap(params => {
+        const category = params.get('category') ?? '';
+        const slug = params.get('tool') ?? '';
+        return this.cms.getTool(category, slug).pipe(map(tool => ({ tool, category, slug })));
+      }),
       takeUntilDestroyed(this.destroyRef)
-    ).subscribe(tool => {
-      if (!tool) return;
+    ).subscribe(({ tool, slug }) => {
+      if (!tool) {
+        this.tool.set(undefined);
+        this.hasUI.set(false);
+        this.vcr?.clear();
+        this.relatedTools.set([]);
+        this.categoryTools.set([]);
+        this.seo.setNotFoundMeta(
+          'Tool Not Found | UtilityMega',
+          'The requested online tool could not be found.'
+        );
+        return;
+      }
       this.tool.set(tool);
       this.seo.setToolMeta(tool);
       this.breadcrumbs.set([
@@ -362,18 +377,27 @@ private vcr!: ViewContainerRef;
     // Avoid instantiating browser-only tool UIs during SSR/prerender.
     if (!isPlatformBrowser(this.platformId)) return;
 
+    // Clear the previous tool UI before starting a possibly asynchronous import.
+    this.vcr?.clear();
+
     let componentToRender: Type<unknown> | undefined = staticComponent;
     if (!componentToRender && lazyLoader) {
       try {
         componentToRender = await lazyLoader();
       } catch (error) {
         console.error(`[ToolComponent] Failed to lazy-load UI for ${slug}.`, error);
+        if (this.tool()?.slug === slug) this.hasUI.set(false);
+        return;
       }
     }
 
-    if (!componentToRender) return;
+    // A user may navigate to another tool while the dynamic import is pending.
+    if (this.tool()?.slug !== slug) return;
+    if (!componentToRender) {
+      this.hasUI.set(false);
+      return;
+    }
 
-    this.vcr?.clear();
     this.vcr?.createComponent(componentToRender);
   }
 
